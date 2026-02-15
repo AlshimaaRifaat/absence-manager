@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../bloc/absence_bloc.dart';
+import '../bloc/absence_event.dart';
+import '../bloc/absence_state.dart';
 
 class AbsenceErrorWidget extends StatelessWidget {
   final String message;
@@ -33,11 +37,15 @@ class AbsenceErrorWidget extends StatelessWidget {
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 24),
-            ElevatedButton(
-              onPressed: () {
-                // Reload will be handled by the parent
+            BlocBuilder<AbsenceBloc, AbsenceState>(
+              builder: (context, state) {
+                return ElevatedButton(
+                  onPressed: () {
+                    context.read<AbsenceBloc>().add(const LoadAbsences());
+                  },
+                  child: const Text('Retry'),
+                );
               },
-              child: const Text('Retry'),
             ),
           ],
         ),
