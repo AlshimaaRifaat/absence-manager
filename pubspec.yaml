@@ -20,12 +20,17 @@ dependencies:
   go_router: ^5.2.4
   google_fonts: ^3.0.1
   url_launcher: ^6.1.7
+  share_plus: ^7.2.1
+  path_provider: ^2.1.1
 
 dev_dependencies:
   flutter_lints: ^2.0.0
   flutter_test:
     sdk: flutter
+  mocktail: ^1.0.0
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/json_files/
 

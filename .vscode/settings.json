@@ -1,0 +1,9 @@
+{
+    // Flutter settings for easier device selection
+    // The device selector will appear in the VS Code status bar (bottom right)
+    // when you have the Flutter extension installed
+    
+    // Enable hot reload on save for better development experience
+    "dart.flutterHotReloadOnSave": "all"
+}
+

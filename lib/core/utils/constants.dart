@@ -1,6 +1,6 @@
 class AppConstants {
   static const int itemsPerPage = 10;
-  static const String absencesJsonPath = 'api/json_files/absences.json';
-  static const String membersJsonPath = 'api/json_files/members.json';
+  static const String absencesJsonPath = 'assets/json_files/absences.json';
+  static const String membersJsonPath = 'assets/json_files/members.json';
 }
 

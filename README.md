@@ -1,90 +1,134 @@
-<p align="center">
-  <img src="https://crewmeister.com/images/logo_crewmeister_without_text.svg" />
-</p>
+# Absence Manager
 
-# 🚀 Crewmeister coding challenge - Frontend (Flutter)
+A Flutter application for managing employee absences (sickness and vacations) built with clean architecture principles.
 
-Hello and thanks in participating in the crewmeister coding challenge. This coding exercise will help us get a better feeling about your coding process.
+## Features
 
-If you have any questions, we're happy to help you. Reach the devs at challenge@crewmeister.com.
+- View list of absences with employee names
+- Pagination (10 items per page with "Load More" functionality)
+- Display total number of absences
+- Show absence details:
+  - Member name
+  - Type of absence (Vacation/Sickness)
+  - Period (start and end dates)
+  - Member note (when available)
+  - Status (Requested/Confirmed/Rejected)
+  - Admitter note (when available)
+- Filter absences by type (Vacation/Sickness/All)
+- Filter absences by date range
+- Loading state while fetching data
+- Error state with retry functionality
+- Empty state when no results found
+- **Bonus**: Export absences to iCal format for import into Outlook/Google Calendar
 
-## Context
+## Architecture
 
-At Crewmeister we like to work closely with our clients, listening to their demands and developing solutions for their problems. One of the most requested features is a way for company owners to manage sickness and vacations of employees.
+This project follows **Clean Architecture** principles with three main layers:
 
-We decided to implement this feature for our clients and we are calling it the Absence Manager.
+### Domain Layer
+- **Entities**: Core business objects (`Absence`, `Member`, `AbsenceWithMember`)
+- **Repositories**: Abstract interfaces for data operations
+- **Use Cases**: Business logic operations (`GetAbsences`, `GetTotalAbsencesCount`)
 
-## Product Requirements
+### Data Layer
+- **Models**: Data transfer objects extending domain entities
+- **Data Sources**: Local JSON file reading (`AbsenceLocalDataSource`)
+- **Repository Implementations**: Concrete implementations of domain repositories
 
-- [ ] I want to see a list of absences including the names of the employees.
-- [ ] I want to see the first 10 absences, with the ability to paginate.
-- [ ] I want to see a total number of absences.
-- [ ] For each absence I want to see:
-  - [ ] Member name
-  - [ ] Type of absence
-  - [ ] Period
-  - [ ] Member note (when available)
-  - [ ] Status (can be 'Requested', 'Confirmed' or 'Rejected')
-  - [ ] Admitter note (when available)
-- [ ] I want to filter absences by type.
-- [ ] I want to filter absences by date.
-- [ ] I want to see a loading state until the list is available.
-- [ ] I want to see an error state if the list is unavailable.
-- [ ] I want to see an empty state if there are no results.
-- [ ] (Bonus) I can generate an iCal file and import it into outlook.
+### Presentation Layer
+- **BLoC**: State management using `flutter_bloc`
+- **Pages**: UI screens (`AbsenceListPage`)
+- **Widgets**: Reusable UI components
 
-## Your Mission
+## Tech Stack
 
-Create the Flutter application that satisfies all must-have requirements above, plus any nice-to-have requirements you wish to include.
+- **Flutter**: UI framework
+- **BLoC**: State management
+- **GetIt**: Dependency injection
+- **Dartz**: Functional programming with `Either` for error handling
+- **Equatable**: Value equality
+- **Cached Network Image**: Image caching
+- **URL Launcher**: iCal file handling
+- **Share Plus**: File sharing on mobile platforms
+- **Path Provider**: File system access for saving iCal files
 
-We provided a couple of JSON files with the mock data necessary to implement the screens, you can use the files straight into the app using the mock methods provided in this repository or create a small separate API (bonus), it's your choice.
+## Getting Started
 
-We encourage you to use your favorite tools and packages to build a solid Flutter application.
+### Prerequisites
 
-Optional: build the project and deploy (ie make it available as a static project) on Github Pages, otherwise please provide detailed instructions on how to start the project locally.
+- Flutter SDK (>=3.2.0)
+- Dart SDK (>=3.2.0)
+- Android Studio / VS Code with Flutter extensions
 
-## Tech Requirements
+### Installation
 
-- Flutter
-- Tests: flutter_test library
-- Code Linter
-- Using a state management approach (BLoC, Redux etc) is a plus.
+1. Clone the repository:
+```bash
+git clone https://github.com/AlshimaaRifaat/absence-manager.git
+```
 
-## Instructions
+2. Install dependencies:
+```bash
+flutter pub get
+```
 
-- Clone this repo.
-- The challenge is on!
-- Build a performant, clean and well-structured solution.
-- Commit early and often. We want to be able to check your progress.
-- Include a README with instructions on how to run your project.
-- Please complete your working solution within 7 days of receiving this challenge.
-- Whenever you're done please deliver the project following the instructions below.
+3. Run the app:
+```bash
+flutter run
+```
 
-We'll review your submission as soon as possible. Key-points we're going to review:
+### Running Tests
 
-- Naming (files, functions, widgets, ...).
-- Tests.
-- Code structure, readability, performance and consistency.
-- function and widget lengths.
-- Commits + commit messages.
-- Clean code.
-- Good documentation and README instructions.
+```bash
+flutter test
+```
 
-An essential part of the challenge is also coming up with your own solutions and making reasonable assumptions about the implementation of the acceptance criteria.
+## Usage
 
-## Project delivery instructions
+### Viewing Absences
+- The app displays absences in a list format
+- Each absence shows member name, type, dates, notes, and status
+- Scroll to see more absences or click "Load More" for pagination
 
-To submit the project for evaluation please follow the steps below:
+### Filtering
+- **By Type**: Use the dropdown in the filter bar to filter by Vacation, Sickness, or All
+- **By Date**: Click the date button to select a date range
+- **Clear Filters**: Click the clear icon to reset all filters
 
-- Create a **public** repo on your personal Github.
-- Add the new repo as a _remote_ on your local repo.
-- Push your code to your new remote repo.
-- Provide the link to your GitHub repository in the Greenhouse submission form.
-- Submit your completed project via the Greenhouse link in the email received from the Recruitment Manager.
+### Exporting to iCal
+- Click the calendar icon in the app bar
+- The app will generate an `.ics` file
+- On mobile (Android/iOS): The system share sheet will open automatically, allowing you to:
+  - Share via email (Gmail, Outlook, etc.)
+  - Save to Google Drive, Dropbox, or other cloud storage
+  - Open directly in calendar apps (Google Calendar, etc.)
+  - Share via any app that supports file sharing
+- On web/desktop: File is downloaded automatically
+- Import the `.ics` file into Outlook, Google Calendar, or any calendar app that supports iCal format
 
+## Design Principles
 
-## That's it!
+- **SOLID Principles**: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion
+- **Clean Architecture**: Separation of concerns with clear layer boundaries
+- **Dependency Injection**: Loose coupling using GetIt
+- **Error Handling**: Functional approach with `Either<Failure, Success>`
+- **State Management**: Reactive state management with BLoC pattern
+- **Testing**: Unit tests for use cases and models
 
-Happy coding!
+## Code Quality
 
-<img src="https://user-images.githubusercontent.com/5693916/30273942-84252588-96fb-11e7-9420-5516b92cb1f7.gif" data-canonical-src="https://user-images.githubusercontent.com/5693916/30273942-84252588-96fb-11e7-9420-5516b92cb1f7.gif" width="150" height="150" />
+- Linter configured with `flutter_lints`
+- Consistent code formatting
+- Meaningful variable and function names
+- Comprehensive error handling
+- Proper null safety
+
+## Future Enhancements
+
+- Network API integration
+- Caching with local database
+- Search functionality
+- Sort options
+- Absence creation/editing
+- Push notifications
+- Dark mode support

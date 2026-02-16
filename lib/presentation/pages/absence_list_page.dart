@@ -8,6 +8,7 @@ import '../widgets/loading_widget.dart';
 import '../widgets/error_widget.dart' as error_widget;
 import '../widgets/empty_widget.dart';
 import '../widgets/filter_bar.dart';
+import '../widgets/export_ical_button.dart';
 
 class AbsenceListPage extends StatelessWidget {
   const AbsenceListPage({super.key});
@@ -18,6 +19,9 @@ class AbsenceListPage extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Absence Manager'),
         centerTitle: true,
+        actions: const [
+          ExportICalButton(),
+        ],
       ),
       body: Column(
         children: [

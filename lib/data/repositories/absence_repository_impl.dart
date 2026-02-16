@@ -23,7 +23,6 @@ class AbsenceRepositoryImpl implements AbsenceRepository {
       final absences = await localDataSource.getAbsences();
       final members = await localDataSource.getMembers();
 
-      // Create a map of userId to Member for quick lookup
       final memberMap = {
         for (var member in members) member.userId: member,
       };
