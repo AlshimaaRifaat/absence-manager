@@ -56,11 +56,24 @@ void main() {
           endDateFilter: mocktail.any(named: 'endDateFilter'),
         )).thenAnswer((_) async => Right([tAbsenceWithMember]));
 
-    // act
-    final result = await useCase();
+    // act - call with explicit default parameters
+    final result = await useCase(
+      page: 1,
+      limit: 10,
+      typeFilter: null,
+      startDateFilter: null,
+      endDateFilter: null,
+    );
 
     // assert
-    expect(result, Right([tAbsenceWithMember]));
+    expect(result.isRight(), true);
+    result.fold(
+      (failure) => fail('Expected Right but got Left: $failure'),
+      (absences) {
+        expect(absences, [tAbsenceWithMember]);
+        expect(absences.length, 1);
+      },
+    );
     mocktail.verify(() => mockRepository.getAbsences(
           page: 1,
           limit: 10,
@@ -80,11 +93,23 @@ void main() {
           endDateFilter: mocktail.any(named: 'endDateFilter'),
         )).thenAnswer((_) async => const Left(CacheFailure('Cache error')));
 
-    // act
-    final result = await useCase();
+    // act - call with explicit default parameters
+    final result = await useCase(
+      page: 1,
+      limit: 10,
+      typeFilter: null,
+      startDateFilter: null,
+      endDateFilter: null,
+    );
 
     // assert
-    expect(result, const Left(CacheFailure('Cache error')));
+    expect(result.isLeft(), true);
+    result.fold(
+      (failure) {
+        expect(failure, const CacheFailure('Cache error'));
+      },
+      (absences) => fail('Expected Left but got Right: $absences'),
+    );
   });
 }
 
