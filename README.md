@@ -2,6 +2,10 @@
 
 A Flutter application for managing employee absences (sickness and vacations) built with clean architecture principles.
 
+## Demo
+
+Watch the app in action: [Video Demonstration](https://drive.google.com/file/d/1wCFetaPyGi2b23WVVExqmf_LPl6JrEIR/view?usp=sharing)
+
 ## Features
 
 - View list of absences with employee names
